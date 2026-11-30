@@ -1,0 +1,501 @@
+/* Reset */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* General Style */
+
+body {
+    font-family: 'Roboto', Arial, sans-serif;
+    background-color: #faf0e9;
+    color: #171717;
+    font-size: 1rem;
+    line-height: 1.5;
+
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Header */
+
+.header {
+    background-color: #faf0e9;
+    padding: 12px 5%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Logo */
+
+.logo {
+    font-family: Georgia, serif;
+    font-size: 2rem;
+    font-weight: bold;
+    color: #650b25;
+}
+
+.logo i {
+    margin-right: 5px;
+}
+
+/* Navigation */
+
+.menu {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+}
+
+.menu a {
+    display: inline-block;
+    color: #650b25;
+    font-size: 0.875rem;
+    padding: 8px 0;
+}
+
+.menu a:hover {
+    text-decoration: underline;
+}
+
+.menu .active {
+    font-weight: bold;
+    border-bottom: 2px solid #650b25;
+}
+
+/* Register Button */
+
+.menu .register-btn {
+    background-color: #650b25;
+    color: white;
+    padding: 10px 24px;
+    border-radius: 25px;
+    font-weight: bold;
+}
+
+.menu .register-btn:hover {
+    background-color: #49071a;
+    text-decoration: none;
+}
+
+/* Home Page */
+
+.home-main {
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.home-main h1 {
+    font-family: Georgia, serif;
+    color: #650b25;
+    font-size: 2rem;
+    margin-bottom: 15px;
+}
+
+.home-main p {
+    margin-bottom: 24px;
+}
+
+.home-main a {
+    display: inline-block;
+    background-color: #650b25;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 8px;
+}
+
+/* Footer */
+
+.footer {
+    background-color: #650b25;
+    background-image: linear-gradient(
+        135deg, #650b25, #49071a
+    );
+
+    color: #faf0e9;
+    padding: 20px 5% 12px;
+    font-size: 0.875rem;
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.footer-section {
+    flex: 1;
+}
+
+.footer-section h2 {
+    font-family: Georgia, serif;
+    font-size: 1.125rem;
+    margin-bottom: 6px;
+}
+
+.footer-section .footer-logo {
+    font-size: 1.75rem;
+}
+
+.footer-section p {
+    line-height: 1.5;
+}
+
+.footer-section li {
+    margin-bottom: 3px;
+}
+
+.footer-section a:hover {
+    text-decoration: underline;
+}
+
+/* Copyright */
+
+.footer-bottom {
+    max-width: 1200px;
+    margin: 16px auto 0;
+    padding-top: 10px;
+
+    border-top: 1px solid #b47b89;
+    text-align: center;
+    font-size: 0.8125rem;
+}
+
+/* Tablet */
+
+@media (min-width: 768px) {
+
+    .menu {
+        gap: 24px;
+    }
+
+    .menu a {
+        font-size: 1rem;
+    }
+
+    .footer-content {
+        flex-direction: row;
+    }
+
+    .footer-section {
+        padding: 0 24px;
+    }
+
+    .footer-section:first-child {
+        padding-left: 0;
+    }
+
+    .footer-section + .footer-section {
+        border-left: 1px solid #b47b89;
+    }
+}
+
+/* Laptop and Desktop */
+
+@media (min-width: 1024px) {
+
+    .header {
+        flex-direction: row;
+        justify-content: space-between;
+        min-height: 72px;
+    }
+
+    .menu {
+        gap: 24px;
+    }
+
+    .footer {
+        padding: 20px 8% 12px;
+    }
+}
+
+/* Large Screens */
+
+@media (min-width: 1440px) {
+
+    .header {
+        padding: 12px 8%;
+    }
+
+    .menu {
+        gap: 32px;
+    }
+}
+/* Reset */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* General Style */
+
+body {
+    font-family: 'Roboto', Arial, sans-serif;
+    background-color: #faf0e9;
+    color: #171717;
+    font-size: 1rem;
+    line-height: 1.5;
+
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Header */
+
+.header {
+    background-color: #faf0e9;
+    padding: 12px 5%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Logo */
+
+.logo {
+    font-family: Georgia, serif;
+    font-size: 2rem;
+    font-weight: bold;
+    color: #650b25;
+}
+
+.logo i {
+    margin-right: 5px;
+}
+
+/* Navigation */
+
+.menu {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+}
+
+.menu a {
+    display: inline-block;
+    color: #650b25;
+    font-size: 0.875rem;
+    padding: 8px 0;
+}
+
+.menu a:hover {
+    text-decoration: underline;
+}
+
+.menu .active {
+    font-weight: bold;
+    border-bottom: 2px solid #650b25;
+}
+
+/* Register Button */
+
+.menu .register-btn {
+    background-color: #650b25;
+    color: white;
+    padding: 10px 24px;
+    border-radius: 25px;
+    font-weight: bold;
+}
+
+.menu .register-btn:hover {
+    background-color: #49071a;
+    text-decoration: none;
+}
+
+/* Home Page */
+
+.home-main {
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.home-main h1 {
+    font-family: Georgia, serif;
+    color: #650b25;
+    font-size: 2rem;
+    margin-bottom: 15px;
+}
+
+.home-main p {
+    margin-bottom: 24px;
+}
+
+.home-main a {
+    display: inline-block;
+    background-color: #650b25;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 8px;
+}
+
+/* Footer */
+
+.footer {
+    background-color: #650b25;
+    background-image: linear-gradient(
+        135deg, #650b25, #49071a
+    );
+    color: #faf0e9;
+    padding: 12px 5% 8px;
+    font-size: 0.8125rem;
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.footer-section {
+    flex: 1;
+}
+
+.footer-section h2 {
+    font-family: Georgia, serif;
+    font-size: 1rem;
+    margin-bottom: 4px;
+}
+
+.footer-section .footer-logo {
+    font-size: 1.5rem;
+}
+
+.footer-section p {
+    line-height: 1.4;
+}
+
+.footer-section li {
+    margin-bottom: 2px;
+}
+
+.footer-section a:hover {
+    text-decoration: underline;
+}
+
+/* Copyright */
+
+.footer-bottom {
+    max-width: 1200px;
+    margin: 10px auto 0;
+    padding-top: 6px;
+    border-top: 1px solid #b47b89;
+    text-align: center;
+    font-size: 0.75rem;
+}
+
+/* Tablet */
+
+@media (min-width: 768px) {
+
+    .menu {
+        gap: 24px;
+    }
+
+    .menu a {
+        font-size: 1rem;
+    }
+
+    .footer-content {
+        flex-direction: row;
+    }
+
+    .footer-section {
+        padding: 0 24px;
+    }
+
+    .footer-section:first-child {
+        padding-left: 0;
+    }
+
+    .footer-section + .footer-section {
+        border-left: 1px solid #b47b89;
+    }
+}
+
+/* Laptop and Desktop */
+
+@media (min-width: 1024px) {
+
+    .header {
+        flex-direction: row;
+        justify-content: space-between;
+        min-height: 72px;
+    }
+
+    .menu {
+        gap: 24px;
+    }
+
+   .footer {
+    padding: 12px 8% 8px;
+}
+}
+
+/* Large Screens */
+
+@media (min-width: 1440px) {
+
+    .header {
+        padding: 12px 8%;
+    }
+
+    .menu {
+        gap: 32px;
+    }
+}

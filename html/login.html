@@ -4,72 +4,136 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Login | SPOTLY</title>
+
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/login.css">
 </head>
 
 <body>
 
     <!-- Header -->
-    <header>
+    <header class="header">
 
-        <a href="index.html">SPOTLY</a>
+        <a href="index.html" class="logo">
+            <i class="fa-solid fa-location-dot"></i>
+            SPOTLY
+        </a>
 
         <nav>
-            <ul>
+            <ul class="menu">
                 <li><a href="index.html">Home</a></li>
                 <li><a href="explore.html">Explore Ads</a></li>
                 <li><a href="details.html">Ad Details</a></li>
                 <li><a href="about.html">About Us</a></li>
-                <li><a href="login.html">Login</a></li>
-                <li><a href="register.html">Register</a></li>
+                <li><a href="login.html" class="active">Login</a></li>
+                <li><a href="register.html" class="register-btn">Register</a></li>
             </ul>
         </nav>
-
-        <p>Prishtina</p>
 
     </header>
 
     <!-- Main -->
-    <main>
+    <main class="login-main">
 
         <section class="login-card">
 
             <h1>Welcome Back</h1>
-            <p>Log in to your SPOTLY account</p>
 
+            <p class="subtitle">
+                Log in to your SPOTLY account
+            </p>
+
+            <!-- Login Form -->
             <form id="loginForm" method="post">
 
-                <div>
-                    <label for="email">Email Address</label>
-                    <input type="email" id="email" name="email"
-                           placeholder="Enter your email" required>
+                <div class="form-group">
+
+                    <label for="email">
+                        <i class="fa-regular fa-envelope"></i>
+                        Email Address
+                    </label>
+
+                    <input type="email"
+                           id="email"
+                           name="email"
+                           class="form-input"
+                           placeholder="Enter your email"
+                           autocomplete="email"
+                           required>
+
                 </div>
 
-                <div>
-                    <label for="password">Password</label>
-                    <input type="password" id="password" name="password"
-                           placeholder="Enter your password"
-                           minlength="8" required>
+                <div class="form-group">
 
-                    <button type="button" id="togglePassword">
-                        Show
-                    </button>
+                    <label for="password">
+                        <i class="fa-solid fa-lock"></i>
+                        Password
+                    </label>
+
+                    <div class="password-box">
+
+                        <input type="password"
+                               id="password"
+                               name="password"
+                               class="form-input"
+                               placeholder="Enter your password"
+                               autocomplete="current-password"
+                               minlength="8"
+                               required>
+
+                        <button type="button"
+                                id="togglePassword"
+                                class="toggle-password"
+                                aria-label="Show password">
+
+                            <i class="fa-regular fa-eye"
+                               id="eyeIcon"></i>
+
+                        </button>
+
+                    </div>
+
                 </div>
 
-                <div>
-                    <input type="checkbox" id="remember"
-                           name="remember" value="yes">
+                <div class="form-options">
 
-                    <label for="remember">Remember me</label>
+                    <label class="remember-me">
 
-                    <a href="#" id="forgotPassword">Forgot password?</a>
+                        <input type="checkbox"
+                               id="remember"
+                               name="remember">
+
+                        Remember me
+
+                    </label>
+
+                    <a href="#" id="forgotPassword">
+                        Forgot password?
+                    </a>
+
                 </div>
 
-                <button type="submit">Login</button>
+                <button type="submit" class="login-btn">
+                    Login
+                </button>
+
+                <p id="formMessage"
+                   class="form-message"
+                   aria-live="polite"></p>
 
             </form>
 
-            <p>
+            <div class="separator">
+                <span>or</span>
+            </div>
+
+            <p class="register-text">
                 Don't have an account?
                 <a href="register.html">Register</a>
             </p>
@@ -79,46 +143,52 @@
     </main>
 
     <!-- Footer -->
-    <footer>
+    <footer class="footer">
 
-        <section>
-            <h2>SPOTLY</h2>
-            <p>Discover and explore local businesses in Prishtina.</p>
-        </section>
+        <div class="footer-content">
 
-        <section>
-            <h2>Quick Links</h2>
+            <section class="footer-section">
 
-            <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="explore.html">Explore Ads</a></li>
-                <li><a href="details.html">Ad Details</a></li>
-            </ul>
-        </section>
+                <h2 class="footer-logo">
+                    <i class="fa-solid fa-location-dot"></i>
+                    SPOTLY
+                </h2>
 
-        <section>
-            <h2>About</h2>
+                <p>
+                    Discover and explore local businesses
+                    in Prishtina.
+                </p>
 
-            <ul>
-                <li><a href="about.html">About Us</a></li>
-                <li><a href="login.html">Login</a></li>
-                <li><a href="register.html">Register</a></li>
-            </ul>
-        </section>
+            </section>
 
-        <section>
-            <h2>Follow Us</h2>
+            <section class="footer-section">
 
-            <ul>
-                <li>Instagram</li>
-                <li>Facebook</li>
-                <li>LinkedIn</li>
-            </ul>
-        </section>
+                <h2>Quick Links</h2>
 
-        <div>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="explore.html">Explore Ads</a></li>
+                    <li><a href="details.html">Ad Details</a></li>
+                </ul>
+
+            </section>
+
+            <section class="footer-section">
+
+                <h2>About</h2>
+
+                <ul>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="login.html">Login</a></li>
+                    <li><a href="register.html">Register</a></li>
+                </ul>
+
+            </section>
+
+        </div>
+
+        <div class="footer-bottom">
             <p>&copy; 2026 SPOTLY. All rights reserved.</p>
-            <p>Prishtina, Kosovo</p>
         </div>
 
     </footer>
