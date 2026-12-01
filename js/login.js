@@ -1,3 +1,4 @@
+
 // Variables
 
 const loginForm = document.getElementById("loginForm");
@@ -16,23 +17,29 @@ function validateForm(event) {
 
     event.preventDefault();
 
-    formMessage.style.color = "red";
+    email.value = email.value.trim();
 
-    if (email.value.trim() === "") {
+    formMessage.style.color = "#b91c1c";
+
+    if (email.value === "") {
 
         formMessage.textContent = "Please enter your email.";
+        email.focus();
 
     } else if (!email.checkValidity()) {
 
         formMessage.textContent = "Please enter a valid email.";
+        email.focus();
 
-    } else if (password.value === "") {
+    } else if (password.value.trim() === "") {
 
         formMessage.textContent = "Please enter your password.";
+        password.focus();
 
     } else if (password.value.length < 8) {
 
         formMessage.textContent = "Password must have at least 8 characters.";
+        password.focus();
 
     } else {
 
@@ -46,7 +53,7 @@ function validateForm(event) {
 
         }
 
-        formMessage.style.color = "green";
+        formMessage.style.color = "#15803d";
         formMessage.textContent = "Form validated successfully!";
 
     }
@@ -61,13 +68,13 @@ function showPassword() {
     if (password.type === "password") {
 
         password.type = "text";
-        eyeIcon.className = "fa-solid fa-eye-slash";
+        eyeIcon.className = "fa-regular fa-eye-slash";
         togglePassword.setAttribute("aria-label", "Hide password");
 
     } else {
 
         password.type = "password";
-        eyeIcon.className = "fa-solid fa-eye";
+        eyeIcon.className = "fa-regular fa-eye";
         togglePassword.setAttribute("aria-label", "Show password");
 
     }
@@ -97,10 +104,13 @@ function resetPassword(event) {
 
     event.preventDefault();
 
-    if (email.value.trim() === "" || !email.checkValidity()) {
+    email.value = email.value.trim();
 
-        formMessage.style.color = "red";
+    if (email.value === "" || !email.checkValidity()) {
+
+        formMessage.style.color = "#b91c1c";
         formMessage.textContent = "Please enter a valid email.";
+        email.focus();
 
     } else {
 
@@ -108,6 +118,15 @@ function resetPassword(event) {
         formMessage.textContent = "Password recovery will be available soon.";
 
     }
+
+}
+
+
+// Clear Form Message
+
+function clearMessage() {
+
+    formMessage.textContent = "";
 
 }
 
@@ -121,5 +140,9 @@ loginForm.addEventListener("submit", validateForm);
 togglePassword.addEventListener("click", showPassword);
 
 forgotPassword.addEventListener("click", resetPassword);
+
+email.addEventListener("input", clearMessage);
+
+password.addEventListener("input", clearMessage);
 
 rememberEmail();
