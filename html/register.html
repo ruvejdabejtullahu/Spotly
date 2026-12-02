@@ -1,382 +1,346 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Create an Account - SPOTLY</title>
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    body {
-      font-family: Arial, sans-serif;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
+    <title>Register | SPOTLY</title>
 
-    /* Header / Navbar */
-    header {
-      background-color: white;
-      padding: 12px 60px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
-    }
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap">
 
-    .logo {
-      color: #630c22;
-      font-size: 20px;
-      font-weight: bold;
-      text-decoration: none;
-    }
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
-    nav {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-    }
-
-    nav a {
-      text-decoration: none;
-      color: #222;
-      font-size: 14px;
-    }
-
-    .btn-login {
-      border: 1px solid #630c22;
-      color: #630c22;
-      padding: 7px 18px;
-      border-radius: 20px;
-    }
-
-    .btn-register {
-      background-color: #630c22;
-      color: white;
-      padding: 8px 18px;
-      border-radius: 20px;
-    }
-
-    /* Main section me sfond */
-    main {
-      flex: 1;
-      background-image: url("prishtina-bg.jpg");
-      background-size: cover;
-      background-position: center;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 40px 15px;
-    }
-
-    .box {
-      background-color: #fcf9f6;
-      width: 100%;
-      max-width: 450px;
-      padding: 32px;
-      border-radius: 16px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
-    }
-
-    .box h1 {
-      color: #630c22;
-      text-align: center;
-      font-size: 30px;
-      margin-bottom: 6px;
-    }
-
-    .subtitle {
-      text-align: center;
-      color: #666;
-      font-size: 14px;
-      margin-bottom: 20px;
-    }
-
-    .field {
-      margin-bottom: 14px;
-    }
-
-    .field label {
-      display: block;
-      font-size: 13px;
-      font-weight: bold;
-      margin-bottom: 5px;
-      color: #222;
-    }
-
-    .account-types {
-      display: flex;
-      gap: 12px;
-    }
-
-    .type-btn {
-      flex: 1;
-      padding: 12px;
-      border: 1px solid #ccc;
-      border-radius: 8px;
-      background: transparent;
-      cursor: pointer;
-      font-size: 13px;
-      font-weight: bold;
-    }
-
-    .type-btn.active {
-      background-color: #630c22;
-      color: white;
-      border-color: #630c22;
-    }
-
-    .row {
-      display: flex;
-      gap: 12px;
-    }
-
-    .row .field {
-      flex: 1;
-    }
-
-    .input-box {
-      position: relative;
-    }
-
-    input[type="text"],
-    input[type="email"],
-    input[type="password"] {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid #ccc;
-      border-radius: 7px;
-      font-size: 14px;
-      background: transparent;
-    }
-
-    .eye-btn {
-      position: absolute;
-      right: 10px;
-      top: 50%;
-      transform: translateY(-50%);
-      background: none;
-      border: none;
-      cursor: pointer;
-      color: #630c22;
-      font-size: 12px;
-      font-weight: bold;
-    }
-
-    .submit-btn {
-      width: 100%;
-      padding: 12px;
-      background-color: #630c22;
-      color: white;
-      border: none;
-      border-radius: 25px;
-      font-size: 15px;
-      font-weight: bold;
-      cursor: pointer;
-      margin-top: 8px;
-    }
-
-    .submit-btn:hover {
-      background-color: #480717;
-    }
-
-    .login-link {
-      text-align: center;
-      margin-top: 16px;
-      font-size: 13px;
-    }
-
-    .login-link a {
-      color: #630c22;
-      font-weight: bold;
-      text-decoration: none;
-    }
-
-    /* Footer */
-    footer {
-      background-color: #630c22;
-      color: white;
-      padding: 30px 60px 18px;
-    }
-
-    .footer-grid {
-      display: flex;
-      justify-content: space-between;
-      gap: 30px;
-      padding-bottom: 20px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.25);
-    }
-
-    footer h4 {
-      margin-bottom: 10px;
-      font-size: 14px;
-    }
-
-    footer ul {
-      list-style: none;
-    }
-
-    footer li {
-      margin-bottom: 6px;
-    }
-
-    footer a {
-      color: #eee;
-      text-decoration: none;
-      font-size: 13px;
-    }
-
-    .footer-bottom {
-      display: flex;
-      justify-content: space-between;
-      padding-top: 14px;
-      font-size: 12px;
-    }
-
-    @media (max-width: 700px) {
-      header, footer {
-        padding: 15px 20px;
-      }
-      nav a:not(.btn-login):not(.btn-register) {
-        display: none;
-      }
-      .row, .footer-grid, .footer-bottom {
-        flex-direction: column;
-      }
-    }
-  </style>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/register.css">
 </head>
+
 <body>
 
-  <header>
-    <a href="index.html" class="logo">SPOTLY</a>
-    <nav>
-      <a href="index.html">Home</a>
-      <a href="explore.html">Explore</a>
-      <a href="about.html">About Us</a>
-      <a href="login.html" class="btn-login">Login</a>
-      <a href="register.html" class="btn-register">Register</a>
-    </nav>
-  </header>
+    <!-- Header -->
 
-  <main>
-    <div class="box">
-      <h1>Create an Account</h1>
-      <p class="subtitle">Join SPOTLY and discover local businesses.</p>
+    <header class="header">
 
-      <form action="#" method="post">
-        <div class="field">
-          <label>Account Type</label>
-          <input type="hidden" name="account_type" id="accountType" value="customer">
-          <div class="account-types">
-            <button type="button" class="type-btn active" id="customerBtn" onclick="setAccountType('customer')">
-              Customer
-            </button>
-            <button type="button" class="type-btn" id="businessBtn" onclick="setAccountType('business')">
-              Business Owner
-            </button>
-          </div>
+        <a href="index.html" class="logo">
+            <i class="fa-solid fa-location-dot"></i>
+            SPOTLY
+        </a>
+
+        <nav>
+            <ul class="menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="explore.html">Explore</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="login.html">Login</a></li>
+                <li>
+                    <a href="register.html" class="register-btn active"
+                       aria-current="page">
+                        Register
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+    </header>
+
+
+    <!-- Register Page -->
+
+    <main class="register-main">
+
+        <section class="register-card">
+
+            <h1>Create an Account</h1>
+
+            <p class="subtitle">
+                Join SPOTLY and discover local businesses.
+            </p>
+
+            <form id="registerForm" novalidate>
+
+                <!-- Account Type -->
+
+                <fieldset class="account-group">
+
+                    <legend>Account Type</legend>
+
+                    <div class="account-options">
+
+                        <label class="account-option">
+
+                            <input type="radio"
+                                   name="accountType"
+                                   value="customer"
+                                   checked>
+
+                            <span class="account-card">
+                                <i class="fa-regular fa-user"></i>
+                                Customer
+                            </span>
+
+                        </label>
+
+                        <label class="account-option">
+
+                            <input type="radio"
+                                   name="accountType"
+                                   value="business">
+
+                            <span class="account-card">
+                                <i class="fa-solid fa-store"></i>
+                                Business Owner
+                            </span>
+
+                        </label>
+
+                    </div>
+
+                </fieldset>
+
+
+                <!-- First Name and Last Name -->
+
+                <div class="name-row">
+
+                    <div class="form-group">
+
+                        <label for="firstName">First Name</label>
+
+                        <input type="text"
+                               id="firstName"
+                               name="firstName"
+                               class="form-input"
+                               placeholder="First name"
+                               autocomplete="given-name"
+                               required>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="lastName">Last Name</label>
+
+                        <input type="text"
+                               id="lastName"
+                               name="lastName"
+                               class="form-input"
+                               placeholder="Last name"
+                               autocomplete="family-name"
+                               required>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Email Address -->
+
+                <div class="form-group">
+
+                    <label for="email">Email Address</label>
+
+                    <input type="email"
+                           id="email"
+                           name="email"
+                           class="form-input"
+                           placeholder="Enter your email"
+                           autocomplete="email"
+                           required>
+
+                </div>
+
+
+                <!-- Business Information -->
+
+                <div id="businessFields" hidden>
+
+                    <div class="form-group">
+
+                        <label for="businessName">
+                            Business Name
+                        </label>
+
+                        <input type="text"
+                               id="businessName"
+                               name="businessName"
+                               class="form-input"
+                               placeholder="Enter business name"
+                               disabled>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="businessCategory">
+                            Business Category
+                        </label>
+
+                        <select id="businessCategory"
+                                name="businessCategory"
+                                class="form-input"
+                                disabled>
+
+                            <option value="">Select category</option>
+                            <option value="restaurants">Restaurants</option>
+                            <option value="hotels">Hotels</option>
+                            <option value="shopping">Shopping</option>
+                            <option value="fitness">Fitness</option>
+                            <option value="beauty">Beauty &amp; Care</option>
+                            <option value="electronics">Electronics</option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Password -->
+
+                <div class="form-group">
+
+                    <label for="password">Password</label>
+
+                    <div class="password-box">
+
+                        <input type="password"
+                               id="password"
+                               name="password"
+                               class="form-input"
+                               placeholder="Create a password"
+                               autocomplete="new-password"
+                               minlength="8"
+                               required>
+
+                        <button type="button"
+                                class="toggle-password"
+                                id="togglePassword"
+                                aria-label="Show password">
+
+                            <i class="fa-regular fa-eye"
+                               id="eyeIcon"></i>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Confirm Password -->
+
+                <div class="form-group">
+
+                    <label for="confirmPassword">
+                        Confirm Password
+                    </label>
+
+                    <div class="password-box">
+
+                        <input type="password"
+                               id="confirmPassword"
+                               name="confirmPassword"
+                               class="form-input"
+                               placeholder="Confirm your password"
+                               autocomplete="new-password"
+                               required>
+
+                        <button type="button"
+                                class="toggle-password"
+                                id="toggleConfirmPassword"
+                                aria-label="Show confirm password">
+
+                            <i class="fa-regular fa-eye"
+                               id="confirmEyeIcon"></i>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Register Button -->
+
+                <button type="submit" class="register-submit">
+                    Create Account
+                </button>
+
+                <p id="formMessage"
+                   class="form-message"
+                   aria-live="polite"></p>
+
+            </form>
+
+
+            <!-- Login Link -->
+
+            <p class="login-text">
+                Already have an account?
+                <a href="login.html">Login</a>
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+
+    <footer class="footer">
+
+        <div class="footer-content">
+
+            <section class="footer-section">
+
+                <h2 class="footer-logo">
+                    <i class="fa-solid fa-location-dot"></i>
+                    SPOTLY
+                </h2>
+
+                <p>
+                    Discover and support local businesses in Prishtina.
+                </p>
+
+            </section>
+
+            <section class="footer-section">
+
+                <h2>Quick Links</h2>
+
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="explore.html">Explore</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                </ul>
+
+            </section>
+
+            <section class="footer-section">
+
+                <h2>Account</h2>
+
+                <ul>
+                    <li><a href="login.html">Login</a></li>
+                    <li><a href="register.html">Register</a></li>
+                </ul>
+
+            </section>
+
         </div>
 
-        <div class="row">
-          <div class="field">
-            <label for="firstName">First Name</label>
-            <input type="text" id="firstName" name="first_name" placeholder="First name" required>
-          </div>
-          <div class="field">
-            <label for="lastName">Last Name</label>
-            <input type="text" id="lastName" name="last_name" placeholder="Last name" required>
-          </div>
+        <div class="footer-bottom">
+
+            <p>&copy; 2026 SPOTLY. All rights reserved.</p>
+
+            <p>Prishtina, Kosovo</p>
+
         </div>
 
-        <div class="field">
-          <label for="email">Email Address</label>
-          <input type="email" id="email" name="email" placeholder="Enter your email" required>
-        </div>
+    </footer>
 
-        <div class="field">
-          <label for="password">Password</label>
-          <div class="input-box">
-            <input type="password" id="password" name="password" placeholder="Create a password" required>
-            <button type="button" class="eye-btn" onclick="togglePassword('password')">Show</button>
-          </div>
-        </div>
-
-        <div class="field">
-          <label for="confirmPassword">Confirm Password</label>
-          <div class="input-box">
-            <input type="password" id="confirmPassword" name="confirm_password" placeholder="Confirm your password" required>
-            <button type="button" class="eye-btn" onclick="togglePassword('confirmPassword')">Show</button>
-          </div>
-        </div>
-
-        <button type="submit" class="submit-btn">Create Account</button>
-      </form>
-
-      <p class="login-link">
-        Already have an account? <a href="login.html">Login</a>
-      </p>
-    </div>
-  </main>
-
-  <footer>
-    <div class="footer-grid">
-      <div>
-        <h4>SPOTLY</h4>
-        <p>Discover and support local businesses in Prishtina.</p>
-      </div>
-      <div>
-        <h4>Quick Links</h4>
-        <ul>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="explore.html">Explore</a></li>
-          <li><a href="about.html">About Us</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Account</h4>
-        <ul>
-          <li><a href="login.html">Login</a></li>
-          <li><a href="register.html">Register</a></li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="footer-bottom">
-      <span>© 2026 SPOTLY. All rights reserved.</span>
-      <span>Prishtina, Kosovo</span>
-    </div>
-  </footer>
-
-  <script>
-    function setAccountType(type) {
-      document.getElementById("accountType").value = type;
-
-      var customerBtn = document.getElementById("customerBtn");
-      var businessBtn = document.getElementById("businessBtn");
-
-      if (type === "customer") {
-        customerBtn.classList.add("active");
-        businessBtn.classList.remove("active");
-      } else {
-        businessBtn.classList.add("active");
-        customerBtn.classList.remove("active");
-      }
-    }
-
-    function togglePassword(inputId) {
-      var input = document.getElementById(inputId);
-      if (input.type === "password") {
-        input.type = "text";
-      } else {
-        input.type = "password";
-      }
-    }
-  </script>
+    <script src="../js/register.js"></script>
 
 </body>
+
 </html>
