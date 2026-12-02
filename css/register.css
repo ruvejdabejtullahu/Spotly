@@ -1,0 +1,299 @@
+/* Register Page */
+
+.register-main {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 35px 20px;
+
+    background-image:
+        linear-gradient(
+            rgba(0, 0, 0, 0.25),
+            rgba(0, 0, 0, 0.25)
+        ),
+        url("../images/Login.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* Register Card */
+
+.register-card {
+    width: 100%;
+    max-width: 460px;
+    padding: 28px;
+    background-color: var(--cream);
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+}
+
+.register-card h1 {
+    font-family: Georgia, serif;
+    font-size: 30px;
+    color: var(--burgundy);
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+.register-card .subtitle {
+    color: #666;
+    font-size: 13px;
+    text-align: center;
+    margin-bottom: 22px;
+}
+
+/* Account Type */
+
+.account-group {
+    border: none;
+    margin-bottom: 16px;
+}
+
+.account-group legend {
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.account-options {
+    display: flex;
+    gap: 12px;
+}
+
+.account-option {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    cursor: pointer;
+}
+
+.account-option input {
+    position: absolute;
+    opacity: 0;
+}
+
+.account-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+
+    min-height: 65px;
+    padding: 10px;
+
+    background-color: #fffaf7;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+
+    color: var(--burgundy);
+    font-size: 13px;
+    font-weight: 700;
+    transition: 0.2s;
+}
+
+.account-card i {
+    font-size: 22px;
+}
+
+.account-option input:checked + .account-card {
+    background-color: var(--burgundy);
+    border-color: var(--burgundy);
+    color: white;
+}
+
+.account-card:hover {
+    border-color: var(--burgundy);
+}
+
+.account-option input:focus-visible + .account-card {
+    outline: 2px solid var(--burgundy);
+    outline-offset: 3px;
+}
+
+/* Form Groups */
+
+.register-card .form-group {
+    margin-bottom: 14px;
+}
+
+.register-card .form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 6px;
+}
+
+/* First Name and Last Name */
+
+.name-row {
+    display: flex;
+    gap: 12px;
+}
+
+.name-row .form-group {
+    flex: 1;
+    min-width: 0;
+}
+
+/* Input Fields */
+
+.register-card .form-input {
+    width: 100%;
+    height: 42px;
+    padding: 0 12px;
+
+    background-color: #fffaf7;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+
+    font-size: 13px;
+    color: var(--text);
+}
+
+.register-card .form-input:focus {
+    outline: none;
+    border-color: var(--burgundy);
+    box-shadow: 0 0 0 2px rgba(101, 11, 37, 0.08);
+}
+
+.register-card .form-input::placeholder {
+    color: #888;
+}
+
+/* Business Fields */
+
+#businessFields[hidden] {
+    display: none;
+}
+
+/* Password Fields */
+
+.register-card .password-box {
+    position: relative;
+}
+
+.register-card .password-box .form-input {
+    padding-right: 42px;
+}
+
+.register-card .toggle-password {
+    position: absolute;
+    top: 50%;
+    right: 12px;
+    transform: translateY(-50%);
+
+    background: transparent;
+    border: none;
+    color: var(--burgundy);
+    font-size: 15px;
+    cursor: pointer;
+}
+
+/* Register Button */
+
+.register-submit {
+    width: 100%;
+    height: 48px;
+    margin-top: 5px;
+
+    background-color: var(--burgundy);
+    color: white;
+
+    border: none;
+    border-radius: 6px;
+
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.register-submit:hover {
+    background-color: var(--dark-burgundy);
+}
+
+/* Form Message */
+
+.register-card .form-message {
+    font-size: 13px;
+    text-align: center;
+    margin-top: 10px;
+}
+
+.register-card .form-message:empty {
+    display: none;
+}
+
+.register-card .form-message.error {
+    color: #b42318;
+}
+
+.register-card .form-message.success {
+    color: #237a45;
+}
+
+/* Login Link */
+
+.login-text {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+
+    font-size: 13px;
+    text-align: center;
+    color: var(--text);
+}
+
+.login-text a {
+    color: var(--burgundy);
+    font-weight: 700;
+    margin-left: 3px;
+}
+
+.login-text a:hover {
+    text-decoration: underline;
+}
+
+/* Responsive Design */
+
+@media (max-width: 600px) {
+
+    .register-main {
+        padding: 25px 16px;
+    }
+
+    .register-card {
+        padding: 22px;
+    }
+
+    .register-card h1 {
+        font-size: 26px;
+    }
+
+    .account-options {
+        gap: 10px;
+    }
+
+    .account-card {
+        font-size: 12px;
+    }
+}
+
+/* Small Mobile Screens */
+
+@media (max-width: 360px) {
+
+    .register-card {
+        padding: 18px;
+    }
+
+    .name-row {
+        flex-direction: column;
+        gap: 0;
+    }
+}
