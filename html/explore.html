@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explore Businesses - SPOTLY</title>
+  <link rel="stylesheet" href="explore.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <a href="index.html" class="logo">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="#630c22">
+        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z"/>
+      </svg>
+      <span>SPOTLY</span>
+    </a>
+
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="explore.html" class="active-link">Explore</a>
+      <a href="about.html">About Us</a>
+      <a href="login.html" class="btn-login">Login</a>
+      <a href="register.html" class="btn-register">Register</a>
+    </nav>
+  </header>
+
+  <!-- Banner sipër -->
+  <section class="banner">
+    <div class="banner-text">
+      <h1>Explore Businesses</h1>
+      <p>Discover and explore the best local businesses in Prishtina.</p>
+    </div>
+  </section>
+
+  <!-- Përmbajtja kryesore -->
+  <main class="container">
+    
+    <!-- Shiriti i filtrave majtas -->
+    <aside class="sidebar">
+      <div class="filter-title">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#630c22" stroke-width="2">
+          <line x1="4" y1="6" x2="20" y2="6"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="18" x2="20" y2="18"></line>
+          <circle cx="8" cy="6" r="2" fill="#fff"></circle>
+          <circle cx="16" cy="12" r="2" fill="#fff"></circle>
+          <circle cx="10" cy="18" r="2" fill="#fff"></circle>
+        </svg>
+        <h3>Filters</h3>
+      </div>
+
+      <hr>
+      <h4>Categories</h4>
+
+      <div class="filter-list">
+        <label>
+          <input type="checkbox" value="Restaurants" class="cat-check">
+          <span>Restaurants</span>
+          <span class="cat-count">(3)</span>
+        </label>
+        <label>
+          <input type="checkbox" value="Hotels" class="cat-check">
+          <span>Hotels</span>
+          <span class="cat-count">(3)</span>
+        </label>
+        <label>
+          <input type="checkbox" value="Shopping" class="cat-check">
+          <span>Shopping</span>
+          <span class="cat-count">(3)</span>
+        </label>
+        <label>
+          <input type="checkbox" value="Fitness" class="cat-check">
+          <span>Fitness</span>
+          <span class="cat-count">(3)</span>
+        </label>
+        <label>
+          <input type="checkbox" value="Beauty & Care" class="cat-check">
+          <span>Beauty &amp; Care</span>
+          <span class="cat-count">(3)</span>
+        </label>
+        <label>
+          <input type="checkbox" value="Electronics" class="cat-check">
+          <span>Electronics</span>
+          <span class="cat-count">(3)</span>
+        </label>
+      </div>
+
+      <button type="button" class="btn-apply" onclick="applyFilters()">Apply Filters</button>
+      <button type="button" class="btn-clear" onclick="clearFilters()">Clear Filters</button>
+    </aside>
+
+    <!-- Zona e kërkimit dhe kartave djathtas -->
+    <section class="content">
+      
+      <!-- Kërkimi -->
+      <div class="search-bar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#666" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" id="searchInput" placeholder="Search for businesses, services or keywords...">
+        <button type="button" onclick="applyFilters()">Search</button>
+      </div>
+
+      <!-- Informacioni i rezultateve -->
+      <div class="results-info">
+        <div class="results-left">
+          <strong id="countText">18 Businesses Found</strong>
+          <div id="activeTags" class="tags-wrapper"></div>
+        </div>
+        <span class="showing-text" id="showingText">Showing 1–6 of 18</span>
+      </div>
+
+      <!-- Rrjeti me 18 kartat e bizneseve -->
+      <div class="cards-grid" id="cardsGrid">
+        
+        <!-- 1. Restaurants -->
+        <div class="card" data-category="Restaurants">
+          <img src="images/pishat.jpg" alt="Pishat Restaurant">
+          <div class="card-body">
+            <h3>Pishat Restaurant</h3>
+            <div class="meta"><span>Restaurant</span><span>&#128205; Prishtina</span></div>
+            <p>A modern restaurant in the heart of Prishtina, known for its local and international cuisine.</p>
+            <a href="details.html" class="btn-details">View Details &rarr;</a>
+          </div>
+        </div>
+
+        <!-- 2. Restaurants -->
+        <div class="card" data-category="Restaurants">
+          <img src="images/soma.jpg" alt="Soma Coffee Co.">
+          <div class="card-body">
+            <h3>Soma Coffee Co.</h3>
+            <div class="meta"><span>Café</span><span>&#128205; Prishtina</span></div>
+            <p>A cozy specialty coffee café offering high-quality coffee and a relaxed atmosphere.</p>
+            <a href="details.html" class="btn-details">View Details &rarr;</a>
+          </div>
+        </div>
+
+        <!-- 3. Shopping -->
+        <div class="card" data-category="Shopping">
+          <img src="images/comodita.jpg" alt="Comodita Home">
+          <div class="card-body">
+            <h3>Comodita Home</h3>
+            <div class="meta"><span>Home &amp; Living</span><span>&#128205; Prishtina</span></div>
+            <p>A trusted local brand for home décor, bedding and lifestyle products.</p>
+            <a href="details.html" class="btn-details">View Details &rarr;</a>
+          </div>
+        </div>
+
+        <!-- 4. Restaurants -->
+        <div class="card" data-category="Restaurants">
+          <img src="images/tori.jpg" alt="Ëmbëlsira Tori">
+          <div class="card-body">
+            <h3>Ëmbëlsira Tori</h3>
+            <div class="meta"><span>Bakery</span><span>&#128205; Prishtina</span></div>
+            <p>A local bakery offering fresh pastries, cakes and traditional sweets every day.</p>
+            <a href="details.html" class="btn-details">View Details &rarr;</a>
+          </div>
+        </div>
+
+        <!-- 5. Shopping -->
+        <div class="card" data-category="Shopping">
+          <img src="images/dukagjini.jpg" alt="Dukagjini Bookstore">
+          <div class="card-body">
+            <h3>Dukagjini Bookstore</h3>
+            <div class="meta"><span>Bookstore</span><span>&#128205; Prishtina</span></div>
+            <p>One of the most popular bookstores in Kosovo, with a wide selection of local and international titles.</p>
+            <a href="details.html" class="btn-details">View Details &rarr;</a>
+          </div>
+        </div>
+
+        <!-- 6. Electronics -->
+        <div class="card" data-category="Electronics">
+          <img src="images/neptun.jpg" alt="Neptun">
+          <div class="card-body">
+            <h3>Neptun</h3>
+            <div class="meta"><span>Electronics</span><span>&#128205; Prishtina</span></div>
+            <p>A leading retailer for home appliances, electronics and tech products.</p>
+            <a href="details.html" class="btn-details">View Details &rarr;</a>
+          </div>
+        </div>
+
+        <!-- 7. Hotels -->
+        <div class="card" data-category="Hotels">
+          <img src="images/swiss.jpg" alt="Swiss Diamond Hotel">
+          <div class="card-body">
+            <h3>Swiss Diamond Hotel</h3>
+            <div class="meta"><span>Hotel</span><span>&#128205; Prishtina</span></div>
+            <p>Luxury five-star hotel located in the city center offering spa, dining and conference rooms.</p>
+            <a href="details.html" class="btn-details">View Details &rarr;</a>
+          </div>
+        </div>
+
+        <!-- 8. Hotels -->
+        <div class="card" data-category="Hotels">
+          <img src="images/emerald.jpg" alt="Hotel Emerald">
+          <div class="card-body">
+            <h3>Hotel Emerald</h3>
+            <div class="meta"><span>Hotel</span><span>&#128205; Prishtina</span></div>
+            <p>Modern resort hotel featuring comfortable rooms, indoor pool and event halls.</p>
+            <a href="details.html" class="btn-details">View Details &rarr;</a>
+          </div>
+        </div>
+
+        <!-- 9. Hotels -->
+        <div class="card" data-category="Hotels">
+          <img src="images/sirius.jpg" alt="Hotel Sirius">
+          <div class="card-body">
+            <h3>Hotel Sirius</h3>
+            <div class="meta"><span>Hotel</span><span>&#128205; Prishtina</span></div>
+            <p>Elegant business hotel in central Prishtina with panoramic rooftop restaurant views.</p>
+            <a href="details.html" class="btn-details">View Details &rarr;</a>
+          </div>
+        </div>
+
+        <!-- 10. Shopping -->
+        <div class="card" data-category="Shopping">
+          <img src="images/albi.jpg" alt="Albi Mall">
+          <div class="card-body">
+            <h3>Albi Mall</h3>
+            <div class="meta"><span>Shopping</span><span>&#128205; Prishtina</span></div>
+            <p>Largest shopping and entertainment center in Prishtina with international fashion brands.</p>
+            <a href="details.html" class="btn-details">View Details &rarr;</a>
+          </div>
+        </div>
+
+        <!-- 11. Fitness -->
+        <div class="card" data-category="Fitness">
+          <img src="images/five-star.jpg" alt="Five Star Fitness">
+          <div class="card-body">
+            <h3>Five Star Fitness</h3>
+            <div class="meta"><span>Fitness</span><span>&#128205; Prishtina</span></div>
+            <p>Well-equipped gym network offering cardio, weightlifting and group fitness classes.</p>
+            <a href="details.html" class="btn-details">View Details &rarr;</a>
+          </div>
+        </div>
+
+        <!-- 12. Fitness -->
+        <div class="card" data-category="Fitness">
+          <img src="images/pro-fitness.jpg" alt="Pro Fitness Club">
+          <div class="card-body">
+            <h3>Pro Fitness Club</h3>
+            <div class="meta"><span>Fitness</span><span>&#128205; Prishtina</span></div>
+            <p>Modern training studio with personal trainers and customized workout programs.</p>
+            <a href="details.html" class="btn-details">View Details &rarr;</a>
+          </div>
+        </div>
+
+        <!-- 13. Fitness -->
+        <div class="card" data-category="Fitness">
+          <img src="images/sparta.jpg" alt="Sparta Gym">
+          <div class="card-body">
+            <h3>Sparta Gym</h3>
+            <div class="meta"><span>Fitness</span><span>&#128205; Prishtina</span></div>
+            <p>Strength and conditioning gym focused on functional training and athletic performance.</p>
+            <a href="details.html" class="btn-details">View Details &rarr;</a>
+          </div>
+        </div>
+
+        <!-- 14. Beauty & Care -->
+        <div class="card" data-category="Beauty & Care">
+          <img src="images/studio-a.jpg" alt="Studio A Beauty">
+          <div class="card-body">
+            <h3>Studio A Beauty</h3>
+            <div class="meta"><span>Beauty &amp; Care</span><span>&#128205; Prishtina</span></div>
+            <p>Professional hair styling, skincare and makeup services in a relaxing salon.</p>
+            <a href="details.html" class="btn-details">View Details &rarr;</a>
+          </div>
+        </div>
+
+        <!-- 15. Beauty & Care -->
+        <div class="card" data-category="Beauty & Care">
+          <img src="images/glamour.jpg" alt="Glamour Aesthetic">
+          <div class="card-body">
+            <h3>Glamour Aesthetic</h3>
+            <div class="meta"><span>Beauty &amp; Care</span><span>&#128205; Prishtina</span></div>
+            <p>Modern beauty and wellness center providing facial treatments and nail care.</p>
+            <a href="details.html" class="btn-details">View Details &rarr;</a>
+          </div>
+        </div>
+
+        <!-- 16. Beauty & Care -->
+        <div class="card" data-category="Beauty & Care">
+          <img src="images/barber.jpg" alt="Prishtina Barber Shop">
+          <div class="card-body">
+            <h3>Prishtina Barber Shop</h3>
+            <div class="meta"><span>Beauty &amp; Care</span><span>&#128205; Prishtina</span></div>
+            <p>Classic men's grooming, precision haircuts and beard styling in the city center.</p>
+            <a href="details.html" class="btn-details">View Details &rarr;</a>
+          </div>
+        </div>
+
+        <!-- 17. Electronics -->
+        <div class="card" data-category="Electronics">
+          <img src="images/aztech.jpg" alt="Aztech Electronics">
+          <div class="card-body">
+            <h3>Aztech Electronics</h3>
+            <div class="meta"><span>Electronics</span><span>&#128205; Prishtina</span></div>
+            <p>Wide range of smartphones, laptops, TVs and smart home gadgets.</p>
+            <a href="details.html" class="btn-details">View Details &rarr;</a>
+          </div>
+        </div>
+
+        <!-- 18. Electronics -->
+        <div class="card" data-category="Electronics">
+          <img src="images/gjirafa.jpg" alt="Gjirafa50 Store">
+          <div class="card-body">
+            <h3>Gjirafa50 Store</h3>
+            <div class="meta"><span>Electronics</span><span>&#128205; Prishtina</span></div>
+            <p>Leading tech store specializing in gaming PCs, laptops, accessories and hardware.</p>
+            <a href="details.html" class="btn-details">View Details &rarr;</a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Pagination -->
+      <div class="pagination" id="paginationBox">
+        <button type="button" onclick="changePage('prev')">&larr;</button>
+        <button type="button" class="page-btn active-page" onclick="setPage(1)">1</button>
+        <button type="button" class="page-btn" onclick="setPage(2)">2</button>
+        <button type="button" class="page-btn" onclick="setPage(3)">3</button>
+        <button type="button" onclick="changePage('next')">&rarr;</button>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-left">
+      <div class="footer-logo">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="#ffffff">
+          <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z"/>
+        </svg>
+        <span>SPOTLY</span>
+      </div>
+      <span class="divider">|</span>
+      <p>Discover and support local businesses in Prishtina.</p>
+    </div>
+
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="explore.html">Explore</a>
+      <a href="about.html">About Us</a>
+    </div>
+
+    <div class="footer-location">
+      &#128205; Prishtina, Kosovo
+    </div>
+  </footer>
+
+  <script src="explore.js"></script>
+</body>
+</html>
