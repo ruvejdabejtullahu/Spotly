@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -13,11 +12,13 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
     <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/home.css">
 </head>
 
 <body>
 
     <!-- Header -->
+
     <header class="header">
 
         <a href="index.html" class="logo">
@@ -25,36 +26,495 @@
             SPOTLY
         </a>
 
-  <nav>
-    <ul class="menu">
-        <li><a href="index.html" class="active">Home</a></li>
-        <li><a href="explore.html">Explore</a></li>
-        <li><a href="about.html">About Us</a></li>
-        <li><a href="login.html">Login</a></li>
-        <li><a href="register.html" class="register-btn">Register</a></li>
-    </ul>
-</nav>
+        <nav>
+            <ul class="menu">
+                <li><a href="index.html" class="active" aria-current="page">Home</a></li>
+                <li><a href="explore.html">Explore</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="login.html">Login</a></li>
+                <li><a href="register.html" class="register-btn">Register</a></li>
+            </ul>
+        </nav>
 
     </header>
 
-    <!-- Main -->
-    <main class="home-main">
 
-        <section>
+    <main class="home-page">
 
-            <h1>Welcome to SPOTLY</h1>
+        <!-- Hero Slider -->
 
-            <p>
-                Discover and support local businesses in Prishtina.
-            </p>
+        <section class="hero">
 
-            <a href="explore.html">Explore Businesses</a>
+            <div class="slider">
+
+                <img src="../images/home-1.jpg"
+                     class="slide active"
+                     alt="City center and local cafés">
+
+                <img src="../images/home-2.png"
+                     class="slide"
+                     alt="Local businesses and restaurants">
+
+                <img src="../images/home-3.png"
+                     class="slide"
+                     alt="Local shops and pedestrian area">
+
+            </div>
+
+            <div class="hero-content">
+
+                <p class="hero-location">
+                    <i class="fa-solid fa-location-dot"></i>
+                    Prishtina, Kosovo
+                </p>
+
+                <h1>Explore Local Businesses in Prishtina</h1>
+
+                <p>
+                    Find the best places to eat, shop, relax
+                    and more in your city.
+                </p>
+
+                <a href="explore.html" class="hero-btn">
+                    Explore Now
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+            <button type="button" class="prev-btn" id="prevBtn"
+                    aria-label="Previous slide">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+
+            <button type="button" class="next-btn" id="nextBtn"
+                    aria-label="Next slide">
+                <i class="fa-solid fa-chevron-right"></i>
+            </button>
+
+            <div class="slider-dots">
+
+                <button type="button" class="dot active"
+                        aria-label="Slide 1" aria-pressed="true"></button>
+
+                <button type="button" class="dot"
+                        aria-label="Slide 2" aria-pressed="false"></button>
+
+                <button type="button" class="dot"
+                        aria-label="Slide 3" aria-pressed="false"></button>
+
+            </div>
+
+        </section>
+
+
+        <!-- Search Bar -->
+
+        <div class="search-container">
+
+            <form action="explore.html" method="get" class="search-bar">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <input type="search"
+                       name="search"
+                       aria-label="Search businesses"
+                       placeholder="Search for businesses, services or categories...">
+
+                <button type="submit">Search</button>
+
+            </form>
+
+        </div>
+
+
+        <!-- Categories -->
+
+        <section class="categories">
+
+            <h2 class="section-title">Browse by Category</h2>
+
+            <div class="category-list">
+
+                <a href="explore.html?category=restaurants"
+                   class="category-card">
+
+                    <i class="fa-solid fa-utensils"></i>
+                    <h3>Restaurants</h3>
+
+                </a>
+
+                <a href="explore.html?category=hotels"
+                   class="category-card">
+
+                    <i class="fa-solid fa-bed"></i>
+                    <h3>Hotels</h3>
+
+                </a>
+
+                <a href="explore.html?category=shopping"
+                   class="category-card">
+
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <h3>Shopping</h3>
+
+                </a>
+
+                <a href="explore.html?category=fitness"
+                   class="category-card">
+
+                    <i class="fa-solid fa-dumbbell"></i>
+                    <h3>Fitness</h3>
+
+                </a>
+
+                <a href="explore.html?category=beauty"
+                   class="category-card">
+
+                    <i class="fa-solid fa-spa"></i>
+                    <h3>Beauty &amp; Care</h3>
+
+                </a>
+
+                <a href="explore.html?category=electronics"
+                   class="category-card">
+
+                    <i class="fa-solid fa-laptop"></i>
+                    <h3>Electronics</h3>
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- Featured Businesses -->
+
+        <section class="featured">
+
+            <div class="section-heading">
+
+                <h2>Featured Businesses</h2>
+
+                <button type="button"
+                        class="view-all"
+                        id="viewAllBtn"
+                        aria-expanded="false"
+                        aria-controls="businessList">
+
+                    View All
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </button>
+
+            </div>
+
+
+            <div class="business-list" id="businessList">
+
+                <!-- Business 1 -->
+
+                <article class="business-card">
+
+                    <div class="business-image">
+
+                        <img src="../images/Soma.png"
+                             alt="Soma Book Station">
+
+                        <span class="category-tag">Restaurant</span>
+
+                    </div>
+
+                    <div class="business-content">
+
+                        <h3>Soma Book Station</h3>
+
+                        <p>
+                            A unique space combining food, coffee,
+                            books and culture in Prishtina.
+                        </p>
+
+                        <div class="business-bottom">
+
+                            <span>
+                                <i class="fa-solid fa-location-dot"></i>
+                                Prishtina
+                            </span>
+
+                            <a href="business.html?id=soma"
+                               class="details-btn">
+
+                                View Details
+                                <i class="fa-solid fa-arrow-right"></i>
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- Business 2 -->
+
+                <article class="business-card">
+
+                    <div class="business-image">
+
+                        <img src="../images/fitness.jpg"
+                             alt="Fivestar Fitness">
+
+                        <span class="category-tag">Fitness</span>
+
+                    </div>
+
+                    <div class="business-content">
+
+                        <h3>Fivestar Fitness</h3>
+
+                        <p>
+                            A modern fitness center with professional
+                            equipment and training facilities.
+                        </p>
+
+                        <div class="business-bottom">
+
+                            <span>
+                                <i class="fa-solid fa-location-dot"></i>
+                                Prishtina
+                            </span>
+
+                            <a href="business.html?id=fivestar"
+                               class="details-btn">
+
+                                View Details
+                                <i class="fa-solid fa-arrow-right"></i>
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- Business 3 -->
+
+                <article class="business-card">
+
+                    <div class="business-image">
+
+                        <img src="../images/swiss diamond hotel.jpg"
+                             alt="Swiss Diamond Hotel">
+
+                        <span class="category-tag">Hotel</span>
+
+                    </div>
+
+                    <div class="business-content">
+
+                        <h3>Swiss Diamond Hotel</h3>
+
+                        <p>
+                            An elegant hotel offering luxury
+                            accommodation in the heart of Prishtina.
+                        </p>
+
+                        <div class="business-bottom">
+
+                            <span>
+                                <i class="fa-solid fa-location-dot"></i>
+                                Prishtina
+                            </span>
+
+                            <a href="business.html?id=swiss-diamond"
+                               class="details-btn">
+
+                                View Details
+                                <i class="fa-solid fa-arrow-right"></i>
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- Business 4 - Hidden -->
+
+                <article class="business-card hidden-business">
+
+                    <div class="business-image">
+
+                        <img src="../images/ebc.jpg"
+                             alt="EBC Cosmetics">
+
+                        <span class="category-tag">Beauty &amp; Care</span>
+
+                    </div>
+
+                    <div class="business-content">
+
+                        <h3>EBC Cosmetics</h3>
+
+                        <p>
+                            Discover beauty products, fragrances,
+                            makeup and skincare essentials.
+                        </p>
+
+                        <div class="business-bottom">
+
+                            <span>
+                                <i class="fa-solid fa-location-dot"></i>
+                                Prishtina
+                            </span>
+
+                            <a href="business.html?id=ebc"
+                               class="details-btn">
+
+                                View Details
+                                <i class="fa-solid fa-arrow-right"></i>
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- Business 5 - Hidden -->
+
+                <article class="business-card hidden-business">
+
+                    <div class="business-image">
+
+                        <img src="../images/albimall.jpg"
+                             alt="Albi Mall">
+
+                        <span class="category-tag">Shopping</span>
+
+                    </div>
+
+                    <div class="business-content">
+
+                        <h3>Albi Mall</h3>
+
+                        <p>
+                            A shopping destination with fashion stores,
+                            restaurants and entertainment.
+                        </p>
+
+                        <div class="business-bottom">
+
+                            <span>
+                                <i class="fa-solid fa-location-dot"></i>
+                                Prishtina
+                            </span>
+
+                            <a href="business.html?id=albi-mall"
+                               class="details-btn">
+
+                                View Details
+                                <i class="fa-solid fa-arrow-right"></i>
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- Business 6 - Hidden -->
+
+                <article class="business-card hidden-business">
+
+                    <div class="business-image">
+
+                        <img src="../images/gjirafa50.png"
+                             alt="Gjirafa50">
+
+                        <span class="category-tag">Electronics</span>
+
+                    </div>
+
+                    <div class="business-content">
+
+                        <h3>Gjirafa50</h3>
+
+                        <p>
+                            An online store offering electronics,
+                            computers and technology accessories.
+                        </p>
+
+                        <div class="business-bottom">
+
+                            <span>
+                                <i class="fa-solid fa-location-dot"></i>
+                                Kosovo
+                            </span>
+
+                            <a href="business.html?id=gjirafa50"
+                               class="details-btn">
+
+                                View Details
+                                <i class="fa-solid fa-arrow-right"></i>
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- Business Banner -->
+
+        <section class="business-banner">
+
+            <div class="banner-content">
+
+                <i class="fa-solid fa-store"></i>
+
+                <div>
+
+                    <h2>Do you have a business?</h2>
+
+                    <p>
+                        Register on SPOTLY and reach more people in Prishtina.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <a href="register.html" class="banner-btn">
+
+                Register Your Business
+                <i class="fa-solid fa-arrow-right"></i>
+
+            </a>
 
         </section>
 
     </main>
 
+
     <!-- Footer -->
+
     <footer class="footer">
 
         <div class="footer-content">
@@ -67,8 +527,7 @@
                 </h2>
 
                 <p>
-                    Discover and support local businesses
-                    in Prishtina.
+                    Discover and support local businesses in Prishtina.
                 </p>
 
             </section>
@@ -80,7 +539,6 @@
                 <ul>
                     <li><a href="index.html">Home</a></li>
                     <li><a href="explore.html">Explore</a></li>
-                    <li><a href="business.html">Business Details</a></li>
                     <li><a href="about.html">About Us</a></li>
                 </ul>
 
@@ -88,24 +546,28 @@
 
             <section class="footer-section">
 
-    <h2>Quick Links</h2>
+                <h2>Account</h2>
 
-    <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="explore.html">Explore</a></li>
-        <li><a href="about.html">About Us</a></li>
-    </ul>
+                <ul>
+                    <li><a href="login.html">Login</a></li>
+                    <li><a href="register.html">Register</a></li>
+                </ul>
 
-</section>
+            </section>
 
         </div>
 
         <div class="footer-bottom">
+
             <p>&copy; 2026 SPOTLY. All rights reserved.</p>
+
             <p>Prishtina, Kosovo</p>
+
         </div>
 
     </footer>
+
+    <script src="../js/home.js"></script>
 
 </body>
 
