@@ -6,245 +6,237 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <link rel="stylesheet" href="../css/style.css">
-    <link rel="stylesheet" href="../css/explore.css">
-    
     <title>Explore | Spotly</title>
 
-    <link rel="stylesheet" href="../css/explore.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/explore.css">
 </head>
 
 <body>
 
     <!-- Header -->
 
-    
-<header class="header">
+    <header class="header">
 
-    <a href="index.html" class="logo">
-        <i class="fa-solid fa-location-dot"></i>
-        SPOTLY
-    </a>
-
-    <nav class="menu">
-
-        <a href="index.html">Home</a>
-
-        <a href="explore.html" class="active"
-           aria-current="page">Explore</a>
-
-        <a href="about.html">About Us</a>
-
-        <a href="login.html">Login</a>
-
-        <a href="register.html" class="register-btn">
-            Register
+        <a href="index.html" class="logo">
+            <i class="fa-solid fa-location-dot"></i>
+            SPOTLY
         </a>
 
-    </nav>
+        <nav class="menu">
+            <a href="index.html">Home</a>
+            <a href="explore.html" class="active" aria-current="page">Explore</a>
+            <a href="about.html">About Us</a>
+            <a href="login.html">Login</a>
+            <a href="register.html" class="register-btn">Register</a>
+        </nav>
 
-</header>
-
-    <!-- Banner -->
-
-    <section class="banner">
-
-        <h1>Explore Prishtina</h1>
-
-        <p>
-            Discover local businesses and find your next
-            favorite place in the city.
-        </p>
-
-    </section>
+    </header>
 
 
     <!-- Main Content -->
 
-    <main class="container">
+    <main class="explore-main">
 
-        <!-- Filters -->
+        <!-- Banner -->
 
-        <aside class="sidebar">
+        <section class="banner">
 
-            <div class="filter-title">
-                <i class="fa-solid fa-sliders"></i>
-                <h2>Filters</h2>
-            </div>
+            <h1>Explore Prishtina</h1>
 
-            <hr>
+            <p>
+                Discover local businesses and find your next
+                favorite place in the city.
+            </p>
 
-            <h3>Categories</h3>
-
-            <div class="filter-list">
-
-                <label>
-                    <input type="checkbox" value="Restaurants & Cafés">
-                    Restaurants & Cafés
-                    <span>4</span>
-                </label>
-
-                <label>
-                    <input type="checkbox" value="Shopping">
-                    Shopping
-                    <span>5</span>
-                </label>
-
-                <label>
-                    <input type="checkbox" value="Technology">
-                    Technology
-                    <span>3</span>
-                </label>
-
-                <label>
-                    <input type="checkbox" value="Hotels">
-                    Hotels
-                    <span>3</span>
-                </label>
-
-                <label>
-                    <input type="checkbox" value="Fitness">
-                    Fitness
-                    <span>3</span>
-                </label>
-
-                <label>
-                    <input type="checkbox" value="Beauty & Care">
-                    Beauty & Care
-                    <span>3</span>
-                </label>
-
-            </div>
-
-            <button class="btn-apply" id="applyFilters">
-                Apply Filters
-            </button>
-
-            <button class="btn-clear" id="clearFilters">
-                Clear Filters
-            </button>
-
-        </aside>
+        </section>
 
 
-        <!-- Business Listings -->
+        <div class="container">
 
-        <section class="content" aria-label="Business listings">
+            <!-- Filters -->
 
-            <!-- Search Bar -->
+            <aside class="sidebar">
 
-            <form class="search-bar" id="searchForm">
+                <div class="filter-title">
+                    <i class="fa-solid fa-sliders"></i>
+                    <h2>Filters</h2>
+                </div>
 
-                <i class="fa-solid fa-magnifying-glass"></i>
+                <hr>
 
-                <input type="search"
-                       id="searchInput"
-                       aria-label="Search businesses"
-                       placeholder="Search businesses...">
+                <h3>Categories</h3>
 
-                <button type="submit">Search</button>
+                <div class="filter-list">
 
-            </form>
+                    <label>
+                        <input type="checkbox" value="Restaurants & Cafés">
+                        Restaurants & Cafés
+                        <span>4</span>
+                    </label>
 
+                    <label>
+                        <input type="checkbox" value="Shopping">
+                        Shopping
+                        <span>5</span>
+                    </label>
 
-            <!-- Results Information -->
+                    <label>
+                        <input type="checkbox" value="Technology">
+                        Technology
+                        <span>3</span>
+                    </label>
 
-            <div class="results-info">
+                    <label>
+                        <input type="checkbox" value="Hotels">
+                        Hotels
+                        <span>3</span>
+                    </label>
 
-                <p id="resultsCount"></p>
+                    <label>
+                        <input type="checkbox" value="Fitness">
+                        Fitness
+                        <span>3</span>
+                    </label>
 
-                <div class="sort">
-
-                    <label for="sortSelect">Sort by:</label>
-
-                    <select id="sortSelect">
-
-                        <option value="default">Default</option>
-                        <option value="az">Name A-Z</option>
-                        <option value="za">Name Z-A</option>
-
-                    </select>
+                    <label>
+                        <input type="checkbox" value="Beauty & Care">
+                        Beauty & Care
+                        <span>3</span>
+                    </label>
 
                 </div>
 
-            </div>
+                <button type="button" class="btn-apply" id="applyFilters">
+                    Apply Filters
+                </button>
+
+                <button type="button" class="btn-clear" id="clearFilters">
+                    Clear Filters
+                </button>
+
+            </aside>
 
 
-            <!-- Business Cards -->
+            <!-- Business Listings -->
 
-            <div class="cards-container" id="businessCards">
-            </div>
+            <section class="content" aria-label="Business listings">
+
+                <!-- Search Bar -->
+
+                <form class="search-bar" id="searchForm">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <input type="search"
+                           id="searchInput"
+                           placeholder="Search businesses..."
+                           aria-label="Search businesses">
+
+                    <button type="submit">Search</button>
+
+                </form>
 
 
-            <!-- Pagination -->
+                <!-- Results and Sorting -->
 
-            <div class="pagination" id="pagination">
-            </div>
+                <div class="results-info">
 
-        </section>
+                    <p id="resultsCount" aria-live="polite"></p>
+
+                    <div class="sort">
+
+                        <label for="sortSelect">Sort by:</label>
+
+                        <select id="sortSelect">
+                            <option value="default">Default</option>
+                            <option value="az">Name A-Z</option>
+                            <option value="za">Name Z-A</option>
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Business Cards -->
+
+                <div class="cards-container" id="businessCards">
+                </div>
+
+
+                <!-- Pagination -->
+
+                <div class="pagination" id="pagination">
+                </div>
+
+            </section>
+
+        </div>
 
     </main>
 
 
     <!-- Footer -->
 
-  
-<footer class="footer">
+    <footer class="footer">
 
-    <div class="footer-content">
+        <div class="footer-content">
 
-        <section class="footer-section">
+            <section class="footer-section">
 
-            <h2 class="footer-logo">
-                <i class="fa-solid fa-location-dot"></i>
-                SPOTLY
-            </h2>
+                <h2 class="footer-logo">
+                    <i class="fa-solid fa-location-dot"></i>
+                    SPOTLY
+                </h2>
 
-            <p>
-                Discover and support local businesses in Prishtina.
-            </p>
+                <p>
+                    Discover and support local businesses in Prishtina.
+                </p>
 
-        </section>
+            </section>
 
-        <section class="footer-section">
 
-            <h2>Quick Links</h2>
+            <section class="footer-section">
 
-            <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="explore.html">Explore</a></li>
-                <li><a href="about.html">About Us</a></li>
-            </ul>
+                <h2>Quick Links</h2>
 
-        </section>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="explore.html">Explore</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                </ul>
 
-        <section class="footer-section">
+            </section>
 
-            <h2>Account</h2>
 
-            <ul>
-                <li><a href="login.html">Login</a></li>
-                <li><a href="register.html">Register</a></li>
-            </ul>
+            <section class="footer-section">
 
-        </section>
+                <h2>Account</h2>
 
-    </div>
+                <ul>
+                    <li><a href="login.html">Login</a></li>
+                    <li><a href="register.html">Register</a></li>
+                </ul>
 
-    <div class="footer-bottom">
+            </section>
 
-        <p>&copy; 2026 SPOTLY. All rights reserved.</p>
+        </div>
 
-        <p>Prishtina, Kosovo</p>
 
-    </div>
+        <div class="footer-bottom">
 
-</footer>
+            <p>&copy; 2026 SPOTLY. All rights reserved.</p>
 
+            <p>Prishtina, Kosovo</p>
+
+        </div>
+
+    </footer>
 
 
     <script src="../js/explore.js"></script>

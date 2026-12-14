@@ -1,72 +1,47 @@
 
-// MOBILE NAVIGATION
+// About Page Image
 
-const menuToggle = document.getElementById("menuToggle");
-const navLinks = document.getElementById("navLinks");
+document.addEventListener("DOMContentLoaded", function () {
 
-menuToggle.addEventListener("click", () => {
-    navLinks.classList.toggle("show");
+    const aboutImage = document.querySelector(".about-hero-image img");
 
-    const icon = menuToggle.querySelector("i");
-
-    if (navLinks.classList.contains("show")) {
-        icon.classList.replace("fa-bars", "fa-xmark");
-    } else {
-        icon.classList.replace("fa-xmark", "fa-bars");
+    if (!aboutImage) {
+        return;
     }
-});
 
+    const imagePaths = [
+        "../images/about.jpg",
+        "../images/about.jpeg",
+        "../images/about.png",
+        "../images/about.webp"
+    ];
 
-// CLOSE MENU WHEN CLICKING A LINK
+    let currentImage = 0;
 
-document.querySelectorAll(".nav-links a").forEach(link => {
-    link.addEventListener("click", () => {
-        navLinks.classList.remove("show");
+    function loadNextImage() {
 
-        const icon = menuToggle.querySelector("i");
-        icon.classList.replace("fa-xmark", "fa-bars");
-    });
-});
+        currentImage++;
 
+        if (currentImage < imagePaths.length) {
 
-// CLOSE MENU WHEN CLICKING OUTSIDE
+            aboutImage.src = imagePaths[currentImage];
 
-document.addEventListener("click", (event) => {
-    if (
-        !navLinks.contains(event.target) &&
-        !menuToggle.contains(event.target)
-    ) {
-        navLinks.classList.remove("show");
+        } else {
 
-        const icon = menuToggle.querySelector("i");
-        icon.classList.replace("fa-xmark", "fa-bars");
-    }
-});
+            aboutImage.removeEventListener("error", loadNextImage);
 
+            console.warn("About image could not be loaded.");
 
-// SCROLL REVEAL ANIMATIONS
-
-const revealElements = document.querySelectorAll(
-    ".story-content, .mission-card, .value-item, .step-card, .hero-gallery"
-);
-
-const observer = new IntersectionObserver((entries) => {
-
-    entries.forEach(entry => {
-
-        if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-            observer.unobserve(entry.target);
         }
 
-    });
+    }
 
-}, {
-    threshold: 0.15
-});
+    aboutImage.addEventListener("error", loadNextImage);
 
+    if (aboutImage.complete && aboutImage.naturalWidth === 0) {
 
-revealElements.forEach(element => {
-    element.classList.add("reveal");
-    observer.observe(element);
+        loadNextImage();
+
+    }
+
 });
