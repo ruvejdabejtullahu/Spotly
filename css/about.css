@@ -1,0 +1,586 @@
+
+/* GENERAL */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* NAVBAR */
+
+.navbar {
+    height: 70px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 800;
+}
+
+.logo i {
+    font-size: 29px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 65px;
+}
+
+.nav-links a {
+    font-size: 17px;
+    font-weight: 600;
+    padding: 24px 0;
+    position: relative;
+}
+
+.nav-links a.active::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 2px;
+    bottom: 12px;
+    left: 0;
+}
+
+.nav-buttons {
+    display: flex;
+    gap: 16px;
+}
+
+.login-btn,
+.register-btn {
+    padding: 9px 25px;
+    border-radius: 30px;
+    border: 1px solid;
+    font-weight: 600;
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+    padding: 20px 7% 35px;
+    display: grid;
+    grid-template-columns: 32% 68%;
+    align-items: center;
+    gap: 15px;
+    min-height: 295px;
+}
+
+.hero-content {
+    padding-left: 10px;
+}
+
+.eyebrow {
+    letter-spacing: 4px;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.hero-content h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 4vw, 65px);
+    line-height: 1.15;
+    margin: 10px 0;
+}
+
+.hero-description {
+    border-left: 3px solid;
+    padding-left: 18px;
+    font-size: 21px;
+    font-weight: 600;
+    line-height: 1.35;
+    margin: 15px 0 22px;
+}
+
+.explore-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 20px;
+    padding: 12px 27px;
+    border-radius: 30px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.explore-btn:hover {
+    transform: translateY(-3px);
+}
+
+/* IMAGE GALLERY */
+
+.hero-gallery {
+    height: 270px;
+    display: grid;
+    grid-template-columns: 2.1fr 1fr 1.1fr;
+    gap: 8px;
+}
+
+.hero-gallery > div {
+    overflow: hidden;
+    border: 4px solid;
+    border-radius: 23px;
+}
+
+.hero-gallery img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s;
+}
+
+.hero-gallery img:hover {
+    transform: scale(1.05);
+}
+
+.gallery-middle {
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+    gap: 8px;
+    border: none !important;
+}
+
+.gallery-small {
+    overflow: hidden;
+    border: 4px solid;
+    border-radius: 20px;
+}
+
+/* STORY AND MISSION */
+
+.story-section {
+    padding: 15px 7% 25px;
+    display: grid;
+    grid-template-columns: 37% 63%;
+    gap: 35px;
+    align-items: center;
+}
+
+.story-content {
+    padding-right: 30px;
+    border-right: 1px solid;
+}
+
+.story-content h2,
+.mission-container > h2,
+.how-title h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 31px;
+    margin-bottom: 13px;
+}
+
+.story-content h2::after,
+.how-title h2::after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 2px;
+    margin-top: 7px;
+}
+
+.story-content p {
+    font-size: 15px;
+    line-height: 1.55;
+}
+
+.mission-container > h2 {
+    margin-left: 12px;
+}
+
+.mission-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.mission-card {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 15px;
+    border: 1px solid;
+    border-radius: 20px;
+    transition: 0.3s;
+}
+
+.mission-card:hover {
+    transform: translateY(-4px);
+}
+
+.card-icon {
+    font-size: 40px;
+    min-width: 50px;
+    text-align: center;
+}
+
+.mission-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    margin-bottom: 3px;
+}
+
+.mission-card p {
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+/* VALUES */
+
+.values-section {
+    margin: 0 3.5%;
+    padding: 18px 3%;
+    min-height: 100px;
+    border-radius: 28px;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr 1.2fr 1.2fr;
+    align-items: center;
+    gap: 20px;
+}
+
+.values-title h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 31px;
+}
+
+.values-title h2::after {
+    content: "";
+    display: block;
+    width: 65px;
+    height: 2px;
+    margin-top: 8px;
+}
+
+.value-item {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 5px 20px;
+    border-left: 1px solid;
+}
+
+.value-item > i {
+    font-size: 36px;
+    min-width: 40px;
+}
+
+.value-item h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+    margin-bottom: 5px;
+}
+
+.value-item p {
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+/* HOW IT WORKS */
+
+.how-section {
+    padding: 28px 5.5%;
+    display: grid;
+    grid-template-columns: 25% 75%;
+    align-items: center;
+    gap: 15px;
+}
+
+.how-title h2 {
+    font-size: 32px;
+}
+
+.steps-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.step-card {
+    flex: 1;
+    min-height: 105px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 15px;
+    border: 1px solid;
+    border-radius: 20px;
+    transition: 0.3s;
+}
+
+.step-card:hover {
+    transform: translateY(-5px);
+}
+
+.step-number {
+    padding: 7px 9px;
+    border-radius: 50%;
+    font-weight: 700;
+    font-size: 13px;
+}
+
+.step-icon {
+    font-size: 29px;
+    margin-top: 3px;
+}
+
+.step-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 21px;
+    margin-bottom: 5px;
+}
+
+.step-card p {
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.step-arrow {
+    font-size: 27px;
+    flex-shrink: 0;
+}
+
+/* FOOTER */
+
+.footer {
+    min-height: 65px;
+    padding: 15px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.footer-description {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 14px;
+    flex: 1;
+    text-align: center;
+}
+
+.footer-location {
+    padding: 0 25px;
+    border-left: 1px solid;
+    border-right: 1px solid;
+    white-space: nowrap;
+    font-size: 14px;
+}
+
+.footer-socials {
+    display: flex;
+    gap: 22px;
+    font-size: 23px;
+}
+
+/* ANIMATIONS */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1050px) {
+
+    .hero {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .story-section {
+        grid-template-columns: 1fr;
+    }
+
+    .story-content {
+        border-right: none;
+        border-bottom: 1px solid;
+        padding: 0 0 20px;
+    }
+
+    .values-section {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .how-section {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 700px) {
+
+    .navbar {
+        height: 65px;
+        padding: 0 4%;
+    }
+
+    .logo {
+        font-size: 25px;
+    }
+
+    .menu-toggle {
+        display: block;
+        order: 3;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 65px;
+        left: 0;
+        width: 100%;
+        flex-direction: column;
+        gap: 0;
+        padding: 10px 0;
+    }
+
+    .nav-links.show {
+        display: flex;
+    }
+
+    .nav-links a {
+        padding: 13px;
+    }
+
+    .nav-links a.active::after {
+        display: none;
+    }
+
+    .nav-buttons {
+        gap: 7px;
+    }
+
+    .login-btn,
+    .register-btn {
+        padding: 7px 12px;
+        font-size: 12px;
+    }
+
+    .hero {
+        padding: 35px 6% 20px;
+    }
+
+    .hero-content h1 {
+        font-size: 46px;
+    }
+
+    .hero-description {
+        font-size: 18px;
+    }
+
+    .hero-gallery {
+        height: 190px;
+        grid-template-columns: 1.5fr 1fr;
+    }
+
+    .gallery-last {
+        display: none;
+    }
+
+    .story-section {
+        padding: 20px 6%;
+    }
+
+    .mission-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .values-section {
+        margin: 0 4%;
+        padding: 25px;
+        grid-template-columns: 1fr;
+    }
+
+    .value-item {
+        border-left: none;
+        border-top: 1px solid;
+        padding: 15px 0;
+    }
+
+    .how-section {
+        padding: 30px 6%;
+    }
+
+    .steps-container {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .step-card {
+        min-height: 100px;
+    }
+
+    .step-arrow {
+        transform: rotate(90deg);
+        text-align: center;
+    }
+
+    .footer {
+        flex-direction: column;
+        text-align: center;
+        padding: 25px;
+    }
+
+    .footer-description {
+        line-height: 1.5;
+    }
+
+    .footer-location {
+        border: none;
+        padding: 10px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+    }
+}
